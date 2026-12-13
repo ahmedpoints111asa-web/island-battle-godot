@@ -1,0 +1,18 @@
+name: Add index.wasm
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  add-wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download wasm from release and commit
+        run: |
+          curl -L -o index.wasm https://github.com/ahmedpoints111asa-web/island-battle-godot/releases/download/v1.0.0/index.wasm
+          ls -l index.wasm
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.wasm
+          git commit -m "Add index.wasm (Godot engine binary)"
+          git push
